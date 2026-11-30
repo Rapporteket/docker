@@ -24,6 +24,7 @@ RUN installr -d \
            knitr \
            plotly \
            logger \
+           qicharts2 \
            readr \
            rlang \
            RMariaDB \
