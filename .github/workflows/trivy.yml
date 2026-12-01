@@ -47,7 +47,7 @@ jobs:
           --pull \
           ./${{ matrix.config.name }}/.
       - name: Run Trivy vulnerability scanner, all levels
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: '${{ matrix.config.name }}:${{ github.sha }}'
           format: 'table'
@@ -56,7 +56,7 @@ jobs:
           severity: 'UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL'
           trivy-config: 'trivy.yaml'
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: '${{ matrix.config.name }}:${{ github.sha }}'
           format: 'table'
