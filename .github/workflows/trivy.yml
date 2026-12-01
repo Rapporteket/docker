@@ -37,8 +37,8 @@ jobs:
       matrix:
         config:
           - {name: base-r, severity: 'CRITICAL'}
-          - {name: base-r-alpine, severity: 'HIGH,CRITICAL'}
-          - {name: base-r-alpine-latex, severity: 'HIGH,CRITICAL'}
+          - {name: base-r-alpine, severity: 'MEDIUM,HIGH,CRITICAL'}
+          - {name: base-r-alpine-latex, severity: 'MEDIUM,HIGH,CRITICAL'}
     name: Trivy ${{ matrix.config.name }}
     runs-on: ubuntu-26.04
     steps:
