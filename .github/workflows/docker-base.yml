@@ -46,7 +46,7 @@ jobs:
         type=semver,pattern={{major}}.{{minor}}.{{patch}}
     secrets:
       build-secrets: |
-        - id: github_pat,env=${{ github.token }}
+        github_pat: ${{ github.token }}
       registry-auths: |
         - registry: docker.io
           username: ${{ secrets.DOCKERHUB_USERNAME }}
