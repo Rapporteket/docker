@@ -7,14 +7,20 @@ on:
     paths:
       - 'base-r/**'
       - 'base-r-alpine/**'
+      - 'base-r-alpine-latex/**'
       - '.github/workflows/trivy.yml'
+      - 'trivy.yaml'
+      - 'trivy-secret.yaml'
   pull_request:
     branches:
       - main
     paths:
       - 'base-r/**'
       - 'base-r-alpine/**'
+      - 'base-r-alpine-latex/**'
       - '.github/workflows/trivy.yml'
+      - 'trivy.yaml'
+      - 'trivy-secret.yaml'
   schedule:
     - cron: '0 10 * * 0' # run Sundays at 10
 
