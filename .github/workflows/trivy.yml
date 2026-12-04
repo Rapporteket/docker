@@ -39,10 +39,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Build an image from Dockerfile
+        env:
+          GITHUB_PAT: ${{ github.token }}
         run: |
           docker build \
           -t ${{ matrix.config.name }}:${{ github.sha }} \
-          --secret id=github_pat,env=${{ github.token }} \
+          --secret id=github_pat,env=GITHUB_PAT \
           --pull \
           ./${{ matrix.config.name }}/.
       - name: Run Trivy vulnerability scanner, all levels
