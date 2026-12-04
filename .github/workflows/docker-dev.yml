@@ -37,8 +37,8 @@ jobs:
           pull: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          build-args: GITHUB_PAT=${{ github.token }}
           outputs: type=docker,dest=${{ runner.temp }}/localimage.tar
+          secrets: "github_pat=${{ github.token }}"
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
