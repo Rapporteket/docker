@@ -1,7 +1,5 @@
 FROM rocker/r-ver:4.6.2
 
-ARG GITHUB_PAT
-
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
 # install linux-libc-dev to get latest version, to fix critical CVE. rm later if not needed.
@@ -31,9 +29,9 @@ ENV TZ=Europe/Oslo
 
 # install R package dependencies and TinyTeX
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN install2.r --error --skipinstalled --ncpus -1 \
+RUN --mount=type=secret,id=github_pat install2.r --error --skipinstalled --ncpus -1 \
     remotes \
-    && R -e "remotes::install_github('rapporteket/rapbase@*release')"\
+    && GITHUB_PAT="$(cat /run/secrets/github_pat 2>/dev/null || true)" R -e "remotes::install_github('rapporteket/rapbase@*release')"\
     && rm -rf /tmp/downloaded_packages \ 
     && wget -q https://tlnet.yihui.org/install-tl-unx.tar.gz \
     && tar -xf install-tl-unx.tar.gz \
