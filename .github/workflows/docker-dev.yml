@@ -37,7 +37,7 @@ jobs:
           pull: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          build-args: GITHUB_PAT=${{ github.token }}
+          secrets: "github_pat=${{ github.token }}"
           outputs: type=docker,dest=${{ runner.temp }}/localimage.tar
       - name: Upload artifact
         uses: actions/upload-artifact@v7
@@ -96,6 +96,5 @@ jobs:
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
           build-args: |
-            GITHUB_PAT=${{ github.token }}
             BASE_IMAGE=local/rstudio:latest
           secrets: "gh_pat=${{ secrets.GHT_REPO_READ }}"
