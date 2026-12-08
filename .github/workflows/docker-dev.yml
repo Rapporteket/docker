@@ -96,6 +96,7 @@ jobs:
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
           build-args: |
-            GITHUB_PAT=${{ github.token }}
             BASE_IMAGE=local/rstudio:latest
-          secrets: "gh_pat=${{ secrets.GHT_REPO_READ }}"
+          secrets: |
+            github_pat=${{ github.token }}
+            gh_pat=${{ secrets.GHT_REPO_READ }}
