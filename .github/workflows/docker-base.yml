@@ -38,7 +38,6 @@ jobs:
       platforms: ${{ matrix.image.platforms }}
       context: ./${{ matrix.image.name }}/.
       cache: ${{ github.event_name != 'schedule' && github.event_name != 'workflow_dispatch' }}
-      build-args: GITHUB_PAT=${{ github.token }}
       meta-images: rapporteket/${{ matrix.image.name }}
       meta-tags: |
         type=ref,event=branch
@@ -46,6 +45,8 @@ jobs:
         type=schedule,pattern=main
         type=semver,pattern={{major}}.{{minor}}.{{patch}}
     secrets:
+      build-secrets: |
+        github_pat: ${{ github.token }}
       registry-auths: |
         - registry: docker.io
           username: ${{ secrets.DOCKERHUB_USERNAME }}
