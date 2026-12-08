@@ -39,7 +39,8 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            shinyjs \
            sship \
            tidyr \
-           Rapporteket/rapbase
+           Rapporteket/rapbase && \
+           R -e "library(rapbase)"
 
 # for amd64 architecture
 ENV PATH=/usr/local/texlive/bin/x86_64-linuxmusl:${PATH}

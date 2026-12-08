@@ -39,6 +39,7 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            shinyjs \
            sship \
            tidyr \
-           Rapporteket/rapbase
+           Rapporteket/rapbase && \
+           R -e "library(rapbase)"
 
 CMD ["R"]
