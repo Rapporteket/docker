@@ -39,6 +39,6 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            shinyjs \
            sship \
            tidyr \
-  && R -e "remotes::install_github('Rapporteket/rapbase')"
+           Rapporteket/rapbase
 
 CMD ["R"]

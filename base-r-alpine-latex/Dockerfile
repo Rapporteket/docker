@@ -39,7 +39,7 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            shinyjs \
            sship \
            tidyr \
-  && R -e "remotes::install_github('Rapporteket/rapbase')"
+           Rapporteket/rapbase
 
 # for amd64 architecture
 ENV PATH=/usr/local/texlive/bin/x86_64-linuxmusl:${PATH}
