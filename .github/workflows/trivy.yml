@@ -7,14 +7,20 @@ on:
     paths:
       - 'base-r/**'
       - 'base-r-alpine/**'
+      - 'base-r-alpine-latex/**'
       - '.github/workflows/trivy.yml'
+      - 'trivy.yaml'
+      - 'trivy-secret.yaml'
   pull_request:
     branches:
       - main
     paths:
       - 'base-r/**'
       - 'base-r-alpine/**'
+      - 'base-r-alpine-latex/**'
       - '.github/workflows/trivy.yml'
+      - 'trivy.yaml'
+      - 'trivy-secret.yaml'
   schedule:
     - cron: '0 10 * * 0' # run Sundays at 10
 
@@ -31,8 +37,8 @@ jobs:
       matrix:
         config:
           - {name: base-r, severity: 'CRITICAL'}
-          - {name: base-r-alpine, severity: 'CRITICAL'}
-          - {name: base-r-alpine-latex, severity: 'CRITICAL'}
+          - {name: base-r-alpine, severity: 'MEDIUM,HIGH,CRITICAL'}
+          - {name: base-r-alpine-latex, severity: 'MEDIUM,HIGH,CRITICAL'}
     name: Trivy ${{ matrix.config.name }}
     runs-on: ubuntu-26.04
     steps:
