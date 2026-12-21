@@ -40,6 +40,7 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            sendmailR \
            shiny \
            shinyalert \
+           shinycssloaders \
            shinyjs \
            sship \
            tidyr \
