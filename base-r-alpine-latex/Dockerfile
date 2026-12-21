@@ -42,6 +42,7 @@ RUN --mount=type=secret,id=github_pat,env=GITHUB_PAT \
            shinyalert \
            shinycssloaders \
            shinyjs \
+           shinyWidgets \
            sship \
            tidyr \
            Rapporteket/rapbase && \
